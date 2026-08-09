@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style Me</title>
+    
+    <!-- إعدادات PWA وشعار التطبيق برابط الملف الحقيقي -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="IMG-20260809-Wa0001.jpg">
+    <link rel="icon" type="image/jpeg" href="IMG-20260809-Wa0001.jpg">
+    
+    <meta name="theme-color" id="themeColorMeta" content="#C29B95">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Style Me">
+    
+    <style>
+        :root {
+            --bg-color: #FAF6F2;
+            --panel-bg: #FFFFFF;
+            --primary-color: #C29B95;
+            --primary-hover: #b08781;
+            --text-color: #2B2D42;
+            --subtext-color: #8D99AE;
+            --border-color: #E5D9D0;
+            --input-bg: #FAF6F2;
+        }
+
+        body.male-theme {
+            --bg-color: #0F172A;
+            --panel-bg: #1E293B;
+            --primary-color: #38BDF8;
+            --primary-hover: #0284C7;
+            --text-color: #F8FAFC;
+            --subtext-color: #94A3B8;
+            --border-color: #334155;
+            --input-bg: #0F172A;
+        }
+
+        * { box-sizing: border-box; font-family: system-ui, -apple-system, Tahoma, sans-serif; transition: background-color 0.3s, color 0.3s; }
+        body { background-color: var(--bg-color); color: var(--text-color); margin: 0; padding: 16px; min-height: 100vh; }
+
+        #loginScreen {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background-color: var(--bg-color); display: flex; flex-direction: column;
+            justify-content: center; align-items: center; z-index: 9999; padding: 20px;
+            overflow-y: auto;
+        }
+        .login-box {
+            background: var(--panel-bg); padding: 25px; border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15); text-align: center; width: 100%; max-width: 420px; border: 1px solid var(--border-color);
+        }
+        
+        /* تنسيق دائرة الشعار */
+        .login-box img.app-logo {
+            width: 90px; height: 90px; border-radius: 50%; object-fit: cover; margin-bottom: 10px; border: 2px solid var(--primary-color);
+        }
+        .login-box h3 { color: var(--text-color); margin-top: 0; margin-bottom: 15px; }
+        
+        .step-section { display: none; }
+        .step-section.active { display: block; }
+
+        .input-group { display: flex; flex-direction: column; text-align: right; margin-bottom: 12px; gap: 5px; }
+        .input-group label { font-size: 13px; color: var(--primary-color); font-weight: bold; }
+        .login-input { padding: 10px; border: 1px solid var(--border-color); border-radius: 8px; outline: none; background-color: var(--input-bg); color: var(--text-color); font-size: 14px; }
+        
+        .btn-main {
+            background-color: var(--primary-color); color: #FFF; border: none; padding: 12px 20px;
+            border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 10px;
+        }
+        .btn-main:hover { background-color: var(--primary-hover); }
+
+        .gender-options { display: flex; gap: 10px; margin-top: 10px; }
+        .gender-btn {
+            flex: 1; padding: 12px; border: 2px solid var(--border-color); border-radius: 8px;
+            background: var(--input-bg); color: var(--text-color); font-weight: bold; cursor: pointer;
+        }
+        .gender-btn.selected { border-color: var(--primary-color); background-color: var(--primary-color); color: #FFF; }
+
+        .store-input-row { display: flex; gap: 5px; margin-bottom: 8px; }
+        .btn-add-store { background: var(--primary-color); color: #fff; border: none; border-radius: 8px; width: 40px; cursor: pointer; font-weight: bold; font-size: 18px; }
+
+        #mainApp { display: none; }
+
+        .header-container {
+            display: flex; justify-content: space-between; align-items: center;
+            max-width: 1200px; margin: 0 auto 15px auto; background-color: var(--panel-bg);
+            padding: 10px 20px; border-radius: 16px; border: 1px solid var(--border-color); box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .brand-area { display: flex; align-items: center; gap: 12px; }
+        .brand-logo { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--primary-color); }
+        #welcomeMsg { font-size: 14px; font-weight: bold; color: var(--text-color); }
+        .header-icons { display: flex; gap: 8px; }
+        .header-icon-btn {
+            background-color: var(--input-bg); border: 1px solid var(--border-color); color: var(--text-color); border-radius: 10px; padding: 8px 12px; font-size: 16px; cursor: pointer;
+        }
+
+        p.subtitle { text-align: center; color: var(--subtext-color); font-size: 13px; margin-bottom: 20px; }
+
+        .ipad-layout {
+            display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; max-width: 1200px; margin: 0 auto;
+        }
+        .panel {
+            background-color: var(--panel-bg); border-radius: 16px; padding: 18px; border: 1px solid var(--border-color); min-height: 450px; display: flex; flex-direction: column;
+        }
+        .panel-title {
+            font-size: 16px; color: var(--primary-color); font-weight: bold; margin-bottom: 12px; border-bottom: 2px solid var(--bg-color); padding-bottom: 8px;
+        }
+
+        .upload-tools { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+        .category-select {
+            width: 100%; padding: 10px; border: 1.5px solid var(--border-color); border-radius: 8px; background-color: var(--input-bg); color: var(--text-color); font-size: 14px; outline: none; font-weight: bold;
+        }
+        .upload-btn {
+            background-color: var(--primary-color); color: #FFF; border: none; padding: 12px; border-radius: 8px; cursor: pointer; width: 100%; font-weight: bold; text-align: center; font-size: 14px;
+        }
+
+        .category-section-title { font-size: 13px; color: var(--primary-color); margin-top: 12px; margin-bottom: 6px; font-weight: bold; border-bottom: 1px dashed var(--border-color); padding-bottom: 4px; }
+        .wardrobe-grid { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; min-height: 75px; align-items: center; }
+        
+        .cloth-item { position: relative; display: inline-block; flex-shrink: 0; }
+        .wardrobe-thumb { width: 65px; height: 65px; object-fit: cover; border-radius: 8px; border: 1px solid var(--primary-color); }
+        .delete-btn {
+            position: absolute; top: -5px; right: -5px; background: red; color: white; border: none; border-radius: 50%; width: 18px; height: 18px; font-size: 9px; cursor: pointer; display: flex; justify-content: center; align-items: center;
+        }
+
+        .chat-box { flex-grow: 1; display: flex; flex-direction: column; }
+        textarea.chat-input {
+            width: 100%; height: 90px; background-color: var(--input-bg); color: var(--text-color); border: 1.5px solid var(--border-color); border-radius: 10px; padding: 10px; font-size: 14px; resize: none; outline: none; margin-bottom: 10px;
+        }
+        
+        .outfit-result-card { background-color: var(--input-bg); border-radius: 10px; padding: 12px; margin-bottom: 12px; border-right: 4px solid var(--primary-color); font-size: 13px; }
+        .outfit-images-row { display: flex; gap: 8px; margin-top: 8px; overflow-x: auto; }
+        .store-link-btn { display: inline-block; background-color: var(--primary-color); color: #fff; padding: 6px 12px; border-radius: 6px; text-decoration: none; margin: 4px; font-size: 12px; font-weight: bold; }
+
+        @media (max-width: 768px) {
+            .ipad-layout { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 15px; }
+            .panel { min-width: 85vw; scroll-snap-align: center; flex-shrink: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شاشة تسجيل الدخول -->
+    <div id="loginScreen">
+        <div class="login-box">
+            
+            <!-- استدعاء ملف الشعار باسمه الصحيح الحقيقي -->
+            <img src="IMG-20260809-Wa0001.jpg" class="app-logo" alt="Style Me Logo">
+            
+            <h3>مرحباً بك في Style Me</h3>
+            
+            <!-- الخطوة 0: اختيار اللغة -->
+            <div id="step0" class="step-section active">
+                <div class="input-group">
+                    <label style="text-align:center;">اختر لغتك المفضلة / Choose Language 🌐</label>
+                    <select id="languageSelect" class="login-input" style="margin-top:10px;">
+                        <option value="ar" selected>العربية (Arabic)</option>
+                        <option value="en">English (الإنجليزية)</option>
+                        <option value="es">Español (الإسبانية)</option>
+                        <option value="fr">Français (الفرنسية)</option>
+                        <option value="de">Deutsch (الألمانية)</option>
+                        <option value="zh">中文 (الصينية)</option>
+                        <option value="hi">हिन्दी (الهندية)</option>
+                        <option value="ru">Русский (الروسية)</option>
+                        <option value="tr">Türkçe (التركية)</option>
+                        <option value="ur">اردو (الأوردو)</option>
+                        <option value="pt">Português (البرتغالية)</option>
+                        <option value="it">Italiano (الإيطالية)</option>
+                        <option value="ja">日本語 (اليابانية)</option>
+                        <option value="ko">한국어 (الكورية)</option>
+                        <option value="fa">فارسی (الفارسية)</option>
+                        <option value="id">Bahasa Indonesia (الإندونيسية)</option>
+                        <option value="ms">Bahasa Melayu (الماليزية)</option>
+                        <option value="th">ไทย (التايلاندية)</option>
+                        <option value="nl">Nederlands (الهولندية)</option>
+                        <option value="pl">Polski (البولندية)</option>
+                        <option value="sv">Svenska (السويدية)</option>
+                        <option value="el">Ελληνικά (اليونانية)</option>
+                    </select>
+                </div>
+                <button class="btn-main" onclick="goToStep1()">المتابعة ➡️</button>
+            </div>
+
+            <!-- الخطوة 1: البريد الإلكتروني والأسماء -->
+            <div id="step1" class="step-section">
+                <div class="input-group"><label>الاسم الأول:</label><input type="text" id="firstName" class="login-input" placeholder="اسمك"></div>
+                <div class="input-group"><label>اسم العائلة:</label><input type="text" id="lastName" class="login-input" placeholder="عائلتك"></div>
+                <div class="input-group"><label>البريد الإلكتروني:</label><input type="email" id="email" class="login-input" placeholder="example@email.com"></div>
+                <button class="btn-main" onclick="sendVerificationCode()">إرسال كود التحقق 📩</button>
+            </div>
+
+            <!-- الخطوة 2: كود التحقق -->
+            <div id="step2" class="step-section">
+                <p id="otpNotice" style="font-size: 13px; color: var(--subtext-color); line-height: 1.5;"></p>
+                <div class="input-group"><label>كود التحقق:</label><input type="text" id="otpInput" class="login-input" placeholder="أدخل الكود مكون من 4 أرقام"></div>
+                <button class="btn-main" onclick="verifyOTP()">تأكيد الكود ✅</button>
+            </div>
+
+            <!-- الخطوة 3: إضافة المحلات والتطبيقات المفضلة -->
+            <div id="step3" class="step-section">
+                <p style="font-size: 13px; color: var(--subtext-color);">أدخل التطبيقات أو المحلات التي تشتري منها ملابسك:</p>
+                <div id="storesContainer">
+                    <div class="store-input-row">
+                        <input type="text" class="login-input store-input" style="flex-grow:1;" placeholder="اسم المتجر/التطبيق 1 (مثال: نمشي)">
+                    </div>
+                    <div class="store-input-row">
+                        <input type="text" class="login-input store-input" style="flex-grow:1;" placeholder="اسم المتجر/التطبيق 2 (مثال: زارا)">
+                        <button class="btn-add-store" onclick="addStoreInput()">+</button>
+                    </div>
+                </div>
+                <button class="btn-main" onclick="goToStep4()">المتابعة ➡️</button>
+            </div>
+
+            <!-- الخطوة 4: تحديد الجنس وتأكيد الثيم -->
+            <div id="step4" class="step-section">
+                <p style="font-size: 14px; font-weight: bold;">اختر الجنس لضبط الأقسام والمظهر المناسب:</p>
+                <div class="gender-options">
+                    <button class="gender-btn" id="btnFemale" onclick="selectGender('female')">أنثى 👩</button>
+                    <button class="gender-btn" id="btnMale" onclick="selectGender('male')">ذكر 👨</button>
+                </div>
+                <button class="btn-main" style="margin-top:20px;" onclick="completeRegistration()">بدء الاستخدام 🚀</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- التطبيق الأساسي -->
+    <div id="mainApp">
+        <div class="header-container">
+            <div class="brand-area">
+                <img src="IMG-20260809-Wa0001.jpg" class="brand-logo" alt="Logo">
+                <span id="welcomeMsg"></span>
+            </div>
+            <div class="header-icons">
+                <button class="header-icon-btn" onclick="openShoppingList()" title="قائمة الشراء والتطبيقات">🛒 شراء</button>
+                <button class="header-icon-btn" onclick="openDonationList()" title="قائمة التبرع">🗑️ تبرع</button>
+                <button class="header-icon-btn" onclick="logout()" title="تسجيل الخروج">🚪</button>
+            </div>
+        </div>
+        
+        <p class="subtitle">Your Style, Your Way ✨</p>
+
+        <div class="ipad-layout">
+            
+            <!-- نافذة الخزانة اليدوية -->
+            <div class="panel" style="overflow-y: auto;">
+                <div class="panel-title">🚪 1. خزانة ملابسي الشاملة</div>
+                
+                <div class="upload-tools">
+                    <label style="font-size: 12px; color: var(--subtext-color); font-weight: bold;">اختر القسم أولاً:</label>
+                    <select id="manualCategorySelect" class="category-select"></select>
+
+                    <label class="upload-btn" for="clothImageInput">📸 رفع قطعة ملابس للقسم المحدد</label>
+                    <input type="file" id="clothImageInput" accept="image/*" onchange="addClothToWardrobe(event)" style="display:none;">
+                </div>
+
+                <div id="dynamicCategoriesArea"></div>
+            </div>
+
+            <!-- نافذة المنسق الذكي -->
+            <div class="panel">
+                <div class="panel-title">💬 2. محادثة المنسق الذكي</div>
+                <div class="chat-box">
+                    <p style="font-size: 12px; color: var(--subtext-color); margin-bottom: 8px;">اكتب مناسبتكِ/مناسبتك:</p>
+                    <textarea id="userPrompt" class="chat-input" placeholder="مثلاً: رايحين طلعة مطعم أو مقابلة عمل..."></textarea>
+                    <button class="btn-main" onclick="generateOutfits()">توليد التنسيقات ✨</button>
+                </div>
+            </div>
+
+            <!-- نافذة المقترحات -->
+            <div class="panel">
+                <div class="panel-title" id="rightPanelTitle">✨ 3. نافذة المقترحات</div>
+                <div id="outfitsContainer" style="overflow-y: auto; max-height: 380px;">
+                    <p style="font-size: 12px; color: var(--subtext-color); text-align: center; margin-top: 40px;">النتائج والأوامر ستظهر هنا...</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let currentUserEmail = "";
+        let selectedGender = "female";
+        let userStores = [];
+        let myWardrobe = []; 
+        let generatedOTP = "";
+
+        const femaleCategories = ['الحجاب', 'العبايات', 'القمصان', 'الفوانيل', 'البنطلون', 'الأحذية', 'الشنطة', 'الإكسسوارات'];
+        const maleCategories = ['القمصان', 'الفوانيل', 'البنطلون', 'القبعات', 'الساعات', 'الأحذية'];
+
+        window.onload = function() {
+            const savedEmail = localStorage.getItem('styleMe_currentEmail');
+            if(savedEmail) {
+                currentUserEmail = savedEmail;
+                selectedGender = localStorage.getItem('styleMe_gender') || 'female';
+                userStores = JSON.parse(localStorage.getItem('styleMe_stores')) || [];
+                applyTheme(selectedGender);
+                showMainApp();
+                loadWardrobeData();
+            }
+        };
+
+        function goToStep1() {
+            const selectedLang = document.getElementById('languageSelect').value;
+            localStorage.setItem('styleMe_language', selectedLang);
+            document.getElementById('step0').classList.remove('active');
+            document.getElementById('step1').classList.add('active');
+        }
+
+        function sendVerificationCode() {
+            const fName = document.getElementById('firstName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            
+            if(!fName || !email) { 
+                alert("الرجاء إدخال الاسم والبريد الإلكتروني!"); 
+                return; 
+            }
+            
+            generatedOTP = Math.floor(1000 + Math.random() * 9000).toString();
+            document.getElementById('otpNotice').innerHTML = `تم إرسال كود التحقق إلى البريد الإلكتروني:<br><strong style="color:var(--primary-color);">${email}</strong>`;
+
+            console.log("رمز التحقق المنشأ هو:", generatedOTP);
+            alert(`[تنبيه تجريبي للمطور]: تم إرسال الرمز إلى (${email}). الرمز هو: ${generatedOTP}`);
+
+            document.getElementById('step1').classList.remove('active');
+            document.getElementById('step2').classList.add('active');
+        }
+
+        function verifyOTP() {
+            const code = document.getElementById('otpInput').value.trim();
+            if(code === generatedOTP && code !== "") {
+                document.getElementById('step2').classList.remove('active');
+                document.getElementById('step3').classList.add('active');
+            } else {
+                alert("كود التحقق غير صحيح! يرجى التأكد من إدخال الكود الصحيح.");
+            }
+        }
+
+        function addStoreInput() {
+            const container = document.getElementById('storesContainer');
+            const newRow = document.createElement('div');
+            newRow.className = 'store-input-row';
+            newRow.innerHTML = `<input type="text" class="login-input store-input" style="flex-grow:1;" placeholder="اسم متجر آخر">`;
+            container.appendChild(newRow);
+        }
+
+        function goToStep4() {
+            const inputs = document.querySelectorAll('.store-input');
+            userStores = [];
+            inputs.forEach(input => {
+                if(input.value.trim()) userStores.push(input.value.trim());
+            });
+            document.getElementById('step3').classList.remove('active');
+            document.getElementById('step4').classList.add('active');
+        }
+
+        function selectGender(gender) {
+            selectedGender = gender;
+            document.getElementById('btnFemale').classList.toggle('selected', gender === 'female');
+            document.getElementById('btnMale').classList.toggle('selected', gender === 'male');
+            applyTheme(gender);
+        }
+
+        function applyTheme(gender) {
+            if(gender === 'male') {
+                document.body.classList.add('male-theme');
+                document.getElementById('themeColorMeta').setAttribute('content', '#0F172A');
+            } else {
+                document.body.classList.remove('male-theme');
+                document.getElementById('themeColorMeta').setAttribute('content', '#C29B95');
+            }
+        }
+
+        function completeRegistration() {
+            const fName = document.getElementById('firstName').value.trim();
+            const lName = document.getElementById('lastName').value.trim();
+            const email = document.getElementById('email').value.trim();
+
+            localStorage.setItem('styleMe_currentEmail', email);
+            localStorage.setItem('styleMe_firstName', fName);
+            localStorage.setItem('styleMe_lastName', lName);
+            localStorage.setItem('styleMe_gender', selectedGender);
+            localStorage.setItem('styleMe_stores', JSON.stringify(userStores));
+
+            currentUserEmail = email;
+            showMainApp();
+            loadWardrobeData();
+        }
+
+        function showMainApp() {
+            const firstName = localStorage.getItem('styleMe_firstName') || '';
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('mainApp').style.display = 'block';
+            document.getElementById('welcomeMsg').innerText = "أهلاً بك، " + firstName + " 👋";
+            
+            setupCategoryUI();
+        }
+
+        function setupCategoryUI() {
+            const categories = selectedGender === 'male' ? maleCategories : femaleCategories;
+            const selectEl = document.getElementById('manualCategorySelect');
+            const dynamicArea = document.getElementById('dynamicCategoriesArea');
+
+            selectEl.innerHTML = '';
+            dynamicArea.innerHTML = '';
+
+            categories.forEach(cat => {
+                const opt = document.createElement('option');
+                opt.value = cat;
+                opt.textContent = cat;
+                selectEl.appendChild(opt);
+
+                const catTitle = document.createElement('div');
+                catTitle.className = 'category-section-title';
+                catTitle.innerText = cat;
+
+                const catGrid = document.createElement('div');
+                catGrid.className = 'wardrobe-grid';
+                catGrid.id = 'container_' + cat;
+
+                dynamicArea.appendChild(catTitle);
+                dynamicArea.appendChild(catGrid);
+            });
+        }
+
+        function logout() { localStorage.removeItem('styleMe_currentEmail'); location.reload(); }
+
+        function loadWardrobeData() {
+            const storageKey = 'wardrobe_' + currentUserEmail;
+            myWardrobe = JSON.parse(localStorage.getItem(storageKey)) || [];
+            renderWardrobe();
+        }
+
+        function saveWardrobeData() {
+            const storageKey = 'wardrobe_' + currentUserEmail;
+            localStorage.setItem(storageKey, JSON.stringify(myWardrobe));
+        }
+
+        function addClothToWardrobe(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const selectedCategory = document.getElementById('manualCategorySelect').value;
+
+            const reader = new FileReader();
+            reader.onload = function() {
+                myWardrobe.push({ 
+                    image: reader.result, 
+                    category: selectedCategory,
+                    dateAdded: new Date().getTime() 
+                });
+                saveWardrobeData();
+                renderWardrobe();
+                event.target.value = '';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function deleteCloth(index) {
+            if(confirm("هل أنت متأكد من حذف هذه القطعة نهائياً؟")) {
+                myWardrobe.splice(index, 1);
+                saveWardrobeData();
+                renderWardrobe();
+            }
+        }
+
+        function renderWardrobe() {
+            const categories = selectedGender === 'male' ? maleCategories : femaleCategories;
+            
+            categories.forEach(cat => {
+                const el = document.getElementById('container_' + cat);
+                if(el) el.innerHTML = '';
+            });
+
+            myWardrobe.forEach((item, index) => {
+                const clothDiv = document.createElement('div');
+                clothDiv.className = 'cloth-item';
+                clothDiv.innerHTML = `
+                    <img src="${item.image}" class="wardrobe-thumb" title="${item.category}">
+                    <button class="delete-btn" onclick="deleteCloth(${index})" title="حذف">✖</button>
+                `;
+
+                const container = document.getElementById('container_' + item.category);
+                if(container) container.appendChild(clothDiv);
+            });
+        }
+
+        function openShoppingList() {
+            document.getElementById('rightPanelTitle').innerText = "🛒 قائمة الشراء والتطبيقات المفضلة";
+            const container = document.getElementById('outfitsContainer');
+            container.innerHTML = '';
+            
+            let storesHTML = userStores.length > 0 
+                ? userStores.map(s => `<a href="https://www.google.com/search?q=${encodeURIComponent(s)}" target="_blank" class="store-link-btn">🛍️ ${s}</a>`).join('')
+                : '<p style="color:var(--subtext-color);">لم تقم بإضافة متاجر أثناء التسجيل.</p>';
+
+            const card = document.createElement('div');
+            card.className = 'outfit-result-card';
+            card.innerHTML = `
+                <strong>المتاجر والتطبيقات المختارة للشراء:</strong><br><br>
+                <div>${storesHTML}</div>
+                <hr style="border:0; border-top:1px dashed var(--border-color); margin:10px 0;">
+                <p style="font-size:12px; color:var(--subtext-color);">تسوق القطع الناقصة لإكمال أطقمك من المتاجر أعلاه.</p>
+            `;
+            container.appendChild(card);
+        }
+
+        function openDonationList() {
+            document.getElementById('rightPanelTitle').innerText = "🗑️ قائمة التبرع والمقترحات";
+            const container = document.getElementById('outfitsContainer');
+            container.innerHTML = '';
+            
+            let sortedByOldest = [...myWardrobe].sort((a, b) => a.dateAdded - b.dateAdded);
+            let oldestItems = sortedByOldest.slice(0, 2);
+
+            const card = document.createElement('div');
+            card.className = 'outfit-result-card';
+            
+            let cardHTML = `<strong>القطع المرشحة للتبرع (الأقدم / بدون تنسيق مكمل):</strong><div class="outfit-images-row">`;
+            
+            if(myWardrobe.length === 0) {
+                cardHTML += `<p>الخزانة فارغة حالياً!</p>`;
+            } else {
+                oldestItems.forEach(item => {
+                    cardHTML += `<img src="${item.image}" class="wardrobe-thumb" title="${item.category}">`;
+                });
+            }
+            cardHTML += `</div><p style="font-size:11px; margin-top:8px; color:var(--subtext-color);">💡 نصيحة: القطع التي لم تستخدمها منذ فترة يمكنك إهداؤها أو التبرع بها لجعل خزانتك مرنة.</p>`;
+            card.innerHTML = cardHTML;
+            container.appendChild(card);
+        }
+
+        function getRandomItem(arr) {
+            if (!arr || arr.length === 0) return null;
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        function generateOutfits() {
+            document.getElementById('rightPanelTitle').innerText = "✨ 3. نافذة المقترحات";
+            const promptText = document.getElementById('userPrompt').value.trim();
+            const container = document.getElementById('outfitsContainer');
+
+            if (!promptText) { alert('اكتب مناسبتك أولاً!'); return; }
+            if (myWardrobe.length === 0) { alert('الخزانة فارغة! أضف بعض الملابس أولاً.'); return; }
+
+            const card = document.createElement('div');
+            card.className = 'outfit-result-card';
+            let cardHTML = `<strong>تنسيق مقترح لـ (${promptText}):</strong><div class="outfit-images-row">`;
+            
+            const shirts = myWardrobe.filter(i => i.category === 'القمصان' || i.category === 'الفوانيل');
+            const pants = myWardrobe.filter(i => i.category === 'البنطلون');
+            const shoes = myWardrobe.filter(i => i.category === 'الأحذية');
+
+            const rShirt = getRandomItem(shirts);
+            const rPant = getRandomItem(pants);
+            const rShoe = getRandomItem(shoes);
+
+            if(rShirt) cardHTML += `<img src="${rShirt.image}" class="wardrobe-thumb">`;
+            if(rPant) cardHTML += `<img src="${rPant.image}" class="wardrobe-thumb">`;
+            if(rShoe) cardHTML += `<img src="${rShoe.image}" class="wardrobe-thumb">`;
+
+            if(!rShirt && !rPant && !rShoe) {
+                const fallback = getRandomItem(myWardrobe);
+                if(fallback) cardHTML += `<img src="${fallback.image}" class="wardrobe-thumb">`;
+            }
+            
+            cardHTML += `</div>`;
+            card.innerHTML = cardHTML;
+            container.prepend(card);
+        }
+    </script>
+
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js')
+            .then(registration => console.log('Service Worker OK'))
+            .catch(error => console.log('Service Worker Error', error));
+        });
+      }
+    </script>
+</body>
+</html>
